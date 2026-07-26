@@ -1,0 +1,131 @@
+{
+  "papers": {
+    "2607.21461": {
+      "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+      "translated_title": "AREX：面向深度研究的递归式自我改进智能体",
+      "date": "2026-07-24",
+      "source": "huggingface_daily",
+      "one_line_summary": "提出递归自我改进架构AREX，实现高效多约束深度研究",
+      "scores": {
+        "novelty": 9,
+        "practicality": 8,
+        "popularity": 9
+      },
+      "authors": [
+        "Shuqi Lu",
+        "Chaofan Li",
+        "Kun Luo"
+      ],
+      "upvotes": 127,
+      "has_full_text": false,
+      "model_id": "",
+      "file_structure": "single"
+    },
+    "2605.09635": {
+      "title": "K12-KGraph: A Curriculum-Aligned Knowledge Graph for Benchmarking and Training Educational LLMs",
+      "translated_title": "K12-KGraph：面向课程对齐的知识图谱，用于教育大语言模型的评测与训练",
+      "date": "2026-07-24",
+      "source": "huggingface_daily",
+      "one_line_summary": "构建课程对齐知识图谱K12-KGraph及配套评测与训练资源，提升教育大模型课程认知能力",
+      "scores": {
+        "novelty": 9,
+        "practicality": 9,
+        "popularity": 8
+      },
+      "authors": [
+        "Hao Liang",
+        "Qihan Lin",
+        "Zhaoyang Han"
+      ],
+      "upvotes": 55,
+      "has_full_text": false,
+      "model_id": "",
+      "file_structure": "single"
+    },
+    "2607.20061": {
+      "title": "ReferTrack: Referring Then Tracking for Embodied Visual Tracking",
+      "translated_title": "ReferTrack：指代后跟踪的具身视觉跟踪方法",
+      "date": "2026-07-24",
+      "source": "huggingface_daily",
+      "one_line_summary": "提出ReferTrack范式，实现高精度单目具身视觉跟踪",
+      "scores": {
+        "novelty": 9,
+        "practicality": 9,
+        "popularity": 8
+      },
+      "authors": [
+        "Hanjing Ye",
+        "Tianle Zeng",
+        "Jiazhao Zhang"
+      ],
+      "upvotes": 49,
+      "has_full_text": false,
+      "model_id": "",
+      "file_structure": "single"
+    },
+    "2607.21556": {
+      "title": "Visual Contrastive Self-Distillation",
+      "translated_title": "视觉对比自蒸馏",
+      "date": "2026-07-24",
+      "source": "huggingface_daily",
+      "one_line_summary": "提出纯输入驱动的视觉对比自蒸馏（VCSD），无需外部教师或额外监督信号。",
+      "scores": {
+        "novelty": 9,
+        "practicality": 8,
+        "popularity": 9
+      },
+      "authors": [
+        "Yijun Liang",
+        "Yunjie Tian",
+        "Yijiang Li"
+      ],
+      "upvotes": 41,
+      "has_full_text": false,
+      "model_id": "",
+      "file_structure": "single"
+    },
+    "2607.21072": {
+      "title": "Show, Don't Tell: Evaluating Spatial Cognition in Generative Pixels Rather Than LLM Text",
+      "translated_title": "展示，而非描述：在生成像素而非大语言模型文本中评估空间认知",
+      "date": "2026-07-24",
+      "source": "huggingface_daily",
+      "one_line_summary": "提出ProVisE框架与SpatialGen-Bench，首次实现图像生成模型空间能力的像素级公平评测",
+      "scores": {
+        "novelty": 9,
+        "practicality": 8,
+        "popularity": 9
+      },
+      "authors": [
+        "Xu Wang",
+        "Kaixiang Yao",
+        "Miao Pan"
+      ],
+      "upvotes": 35,
+      "has_full_text": false,
+      "model_id": "",
+      "file_structure": "single"
+    },
+    "Kimi_K2_Open_Agentic_Intelligence": {
+      "title": "Kimi K2: Open Agentic Intelligence",
+      "translated_title": "Kimi K2：开放智能体智能",
+      "date": "2026-07-26",
+      "source": "arXiv",
+      "one_line_summary": "月之暗面发布万亿参数MoE开源模型Kimi K2，首创Muon优化器训练，Agent能力登顶开源榜首",
+      "scores": {
+        "novelty": 9,
+        "practicality": 9,
+        "popularity": 9
+      },
+      "authors": [
+        "Moonshot AI Team"
+      ],
+      "model": "Kimi K2",
+      "model_id": "kimi_k2",
+      "arxiv_id": "2507.01002",
+      "has_full_text": false,
+      "file_structure": "single",
+      "path": "论文库/kimi_k2/250701002/paper.md"
+    }
+  },
+  "last_updated": "2026-07-26 11:00:00"
+}

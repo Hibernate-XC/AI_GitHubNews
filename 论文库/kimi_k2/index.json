@@ -1,0 +1,16 @@
+{
+  "model": "kimi_k2",
+  "paper_count": 1,
+  "last_updated": "2026-07-26 10:58:29",
+  "papers": [
+    {
+      "title": "Kimi K2: Open Agentic Intelligence",
+      "arxiv_id": "2507.01002",
+      "date": "",
+      "one_line_summary": "月之暗面发布万亿参数 MoE 开源模型 Kimi K2，首创 Muon 优化器训练，Agent 能力登顶开源榜首。",
+      "paper_dir": "250701002",
+      "has_full_text": false,
+      "has_full_translation": false
+    }
+  ]
+}

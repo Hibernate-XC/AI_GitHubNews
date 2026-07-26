@@ -37,3 +37,9 @@ desktop.ini
 *.tmp
 *.bak
 *.log
+
+# 翻译缓存
+.translation_cache.json
+
+# Node（如有前端组件）
+node_modules/

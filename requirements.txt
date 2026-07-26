@@ -1,0 +1,14 @@
+# AIStady 项目依赖
+# 安装: pip install -r requirements.txt
+
+# HTTP 请求
+requests>=2.31.0,<3.0
+
+# HTML 解析
+beautifulsoup4>=4.12.0,<5.0
+
+# RSS/Atom 订阅解析
+feedparser>=6.0.0,<7.0
+
+# OpenAI 兼容 API（百炼/DashScope）
+openai>=1.30.0,<2.0

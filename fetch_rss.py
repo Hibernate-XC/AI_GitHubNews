@@ -32,6 +32,7 @@ from pathlib import Path
 import feedparser
 import requests
 from bs4 import BeautifulSoup
+from proxy_check import check_proxy
 
 # ─────────────────────────────────────────────
 # 代理配置
@@ -519,6 +520,9 @@ def ensure_output_dir() -> Path:
 
 
 def main():
+    # 前置校验：检测代理连通性（失败时自动终止）
+    check_proxy()
+
     overall_start = time.time()
 
     # 0. 确保输出文件夹存在

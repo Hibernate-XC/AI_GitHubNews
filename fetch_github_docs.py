@@ -30,12 +30,13 @@ import argparse
 import requests
 from datetime import datetime
 from pathlib import Path
+from proxy_check import check_proxy
 
 # ─────────────────────────────────────────────
 # 配置
 # ─────────────────────────────────────────────
 
-# 目标仓库列表
+# GitHub 目标仓库列表
 DEFAULT_REPOS = [
     "pytorch/pytorch",
     "huggingface/transformers",
@@ -43,6 +44,16 @@ DEFAULT_REPOS = [
     "vllm-project/vllm",
     "jax-ml/jax",
     "triton-lang/triton",
+]
+
+# HuggingFace 目标仓库列表（热门模型/数据集）
+HF_REPOS = [
+    "meta-llama/Llama-3",
+    "google/gemma",
+    "Qwen/Qwen2",
+    "stabilityai/stable-diffusion-xl",
+    "openai/whisper",
+    "microsoft/phi-3",
 ]
 
 # 中文文档路径优先级（精简为最可能的路径，减少请求数）
@@ -57,6 +68,10 @@ CHINESE_DOC_PATHS = [
 # GitHub Raw 内容 URL
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com"
 GITHUB_API_BASE = "https://api.github.com"
+
+# HuggingFace Raw 内容 URL
+HF_RAW_BASE = "https://huggingface.co"
+HF_API_BASE = "https://huggingface.co/api"
 
 # 代理配置（CokePLUS 代理，用于访问 GitHub）
 PROXY = {
@@ -184,6 +199,90 @@ def fetch_repo_docs(repo: str) -> dict:
 
 
 # ─────────────────────────────────────────────
+# HuggingFace 文档抓取
+# ─────────────────────────────────────────────
+
+def fetch_hf_model_card(model_id: str, timeout: int = 15) -> str:
+    """从 HuggingFace 获取模型卡片（README.md）"""
+    url = f"{HF_RAW_BASE}/{model_id}/raw/main/README.md"
+    try:
+        resp = _session.get(url, timeout=timeout)
+        if resp.status_code == 200 and len(resp.text.strip()) > 100:
+            return resp.text
+    except requests.RequestException as e:
+        print(f"    [WARN] HuggingFace 获取 {model_id} 失败: {e}")
+    return None
+
+
+def detect_hf_chinese_doc(model_id: str) -> tuple:
+    """
+    检测 HuggingFace 仓库中是否存在中文文档。
+    返回: (found: bool, path: str, content: str)
+    """
+    zh_paths = ["README_zh.md", "README_CN.md", "docs/README_zh.md"]
+    for path in zh_paths:
+        url = f"{HF_RAW_BASE}/{model_id}/raw/main/{path}"
+        try:
+            resp = _session.get(url, timeout=10)
+            if resp.status_code == 200 and len(resp.text.strip()) > 100:
+                return True, path, resp.text
+        except requests.RequestException:
+            continue
+    return False, None, None
+
+
+def fetch_hf_repo_docs(model_id: str) -> dict:
+    """
+    获取 HuggingFace 仓库文档（中文优先，回退英文模型卡片）。
+    返回格式与 fetch_repo_docs 一致。
+    """
+    print(f"\n{'='*56}")
+    print(f"  处理 HuggingFace 仓库: {model_id}")
+    print(f"{'='*56}")
+
+    # 第一步：查找中文文档
+    print(f"  [1/2] 检查中文文档...")
+    found, path, content = detect_hf_chinese_doc(model_id)
+
+    if found:
+        print(f"    ✅ 找到中文文档: {path}")
+        print(f"    内容长度: {len(content)} 字符")
+        return {
+            "repo": f"hf:{model_id}",
+            "lang": "zh",
+            "source_path": path,
+            "content": content,
+            "status": "chinese_found",
+        }
+
+    print(f"    ❌ 未找到中文文档")
+
+    # 第二步：回退到英文模型卡片
+    print(f"  [2/2] 获取英文模型卡片 (README.md)...")
+    content = fetch_hf_model_card(model_id)
+
+    if content:
+        print(f"    ✅ 获取英文模型卡片成功")
+        print(f"    内容长度: {len(content)} 字符")
+        return {
+            "repo": f"hf:{model_id}",
+            "lang": "en",
+            "source_path": "README.md",
+            "content": content,
+            "status": "english_fallback",
+        }
+
+    print(f"    ❌ 获取模型卡片失败")
+    return {
+        "repo": f"hf:{model_id}",
+        "lang": None,
+        "source_path": None,
+        "content": None,
+        "status": "failed",
+    }
+
+
+# ─────────────────────────────────────────────
 # 翻译（百炼 API）
 # ─────────────────────────────────────────────
 
@@ -255,8 +354,9 @@ def translate_to_chinese(content: str, repo: str, api_key: str, model: str = DEF
 # ─────────────────────────────────────────────
 
 def get_repo_short_name(repo: str) -> str:
-    """将 'org/repo' 转为文件名友好的短名（替换 / 和 - 为 _）"""
-    return repo.replace("/", "_").replace("-", "_")
+    """将 'org/repo' 或 'hf:org/repo' 转为文件名友好的短名"""
+    name = repo.replace("hf:", "hf_").replace("/", "_").replace("-", "_")
+    return name
 
 
 def save_docs(result: dict, translated_content: str, output_dir: Path):
@@ -401,6 +501,9 @@ def generate_report(results: list, output_dir: Path):
 # ─────────────────────────────────────────────
 
 def main():
+    # 前置校验：检测代理连通性（失败时自动终止）
+    check_proxy()
+
     parser = argparse.ArgumentParser(description="GitHub 仓库文档抓取 + 翻译 + 存储")
     parser.add_argument("--repos", nargs="+", default=DEFAULT_REPOS,
                         help="目标仓库列表（默认处理全部 6 个）")
@@ -439,8 +542,9 @@ def main():
         else:
             print(f"[INFO] API Key: {api_key[:6]}...{api_key[-4:]}")
 
-    # 处理每个仓库
-    results = []
+    # 处理 GitHub 仓库
+    all_results = []
+    print("\n>>> 处理 GitHub 仓库 <<<")
     for repo in args.repos:
         # 1. 抓取文档
         result = fetch_repo_docs(repo)
@@ -467,7 +571,38 @@ def main():
         else:
             result["files"] = {}
 
-        results.append(result)
+        all_results.append(result)
+
+    # 处理 HuggingFace 仓库
+    print("\n>>> 处理 HuggingFace 仓库 <<<")
+    for model_id in HF_REPOS:
+        result = fetch_hf_repo_docs(model_id)
+
+        # 翻译（如果需要）
+        translated_content = None
+        if result["status"] == "english_fallback" and api_key and not args.no_translate:
+            print(f"  [翻译] 调用百炼 API 翻译英文 → 中文...")
+            translated_content = translate_to_chinese(result["content"], model_id, api_key, args.model)
+            result["translated"] = translated_content is not None
+            result["translated_content"] = translated_content
+        elif result["status"] == "chinese_found":
+            translated_content = result["content"]
+            result["translated"] = True
+            result["translated_content"] = translated_content
+        else:
+            result["translated"] = False
+            result["translated_content"] = None
+
+        # 保存文件
+        if result["content"]:
+            files = save_docs(result, translated_content, output_dir)
+            result["files"] = files
+        else:
+            result["files"] = {}
+
+        all_results.append(result)
+
+    results = all_results
 
     # 4. 生成汇总报告
     print(f"\n{'='*56}")

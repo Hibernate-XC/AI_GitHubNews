@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "description": "Top N 大模型配置列表 — 用于自动化知识体系构建",
+  "updated_at": "2026-07-26",
+  "models": [
+    {
+      "id": "kimi_k3",
+      "name": "Kimi K3",
+      "organization": "Moonshot AI",
+      "github_org": "MoonshotAI",
+      "github_repos": ["kimi-cli"],
+      "huggingface_ids": ["moonshotai/Kimi-K3"],
+      "arxiv_queries": [
+        "Kimi K3 Moonshot technical report",
+        "Kimi K2 open agentic intelligence",
+        "Kimi Delta Attention MoonshotAI"
+      ],
+      "tech_tags": ["MoE", "KDA", "long-context", "agent", "open-weight"],
+      "priority": "P0"
+    },
+    {
+      "id": "llama_4",
+      "name": "Llama 4",
+      "organization": "Meta",
+      "github_org": "meta-llama",
+      "github_repos": ["llama", "llama-models"],
+      "huggingface_ids": ["meta-llama/Llama-4-Scout-17B-16E-Instruct"],
+      "arxiv_queries": [
+        "Llama 4 Meta AI"
+      ],
+      "tech_tags": ["MoE", "open-source", "multimodal"],
+      "priority": "P0"
+    },
+    {
+      "id": "qwen_3",
+      "name": "Qwen 3",
+      "organization": "Alibaba",
+      "github_org": "QwenLM",
+      "github_repos": ["Qwen3"],
+      "huggingface_ids": ["Qwen/Qwen3-235B-A22B"],
+      "arxiv_queries": [
+        "Qwen3 Technical Report"
+      ],
+      "tech_tags": ["MoE", "thinking", "agent", "multilingual"],
+      "priority": "P0"
+    },
+    {
+      "id": "deepseek_v4",
+      "name": "DeepSeek V4",
+      "organization": "DeepSeek",
+      "github_org": "deepseek-ai",
+      "github_repos": ["DeepSeek-V3"],
+      "huggingface_ids": ["deepseek-ai/DeepSeek-V3"],
+      "arxiv_queries": [
+        "DeepSeek-V3 Technical Report"
+      ],
+      "tech_tags": ["MoE", "MLA", "multi-token-prediction", "open-source"],
+      "priority": "P0"
+    },
+    {
+      "id": "mistral_large",
+      "name": "Mistral Large",
+      "organization": "Mistral AI",
+      "github_org": "mistralai",
+      "github_repos": ["mistral-src"],
+      "huggingface_ids": ["mistralai/Mistral-Large-Instruct-2407"],
+      "arxiv_queries": [
+        "Mistral AI large language model"
+      ],
+      "tech_tags": ["efficient", "open-weight", "function-calling"],
+      "priority": "P1"
+    },
+    {
+      "id": "claude_opus",
+      "name": "Claude Opus 4.8",
+      "organization": "Anthropic",
+      "github_org": "anthropics",
+      "github_repos": ["anthropic-cookbook"],
+      "huggingface_ids": [],
+      "arxiv_queries": [
+        "Claude Anthropic model card"
+      ],
+      "tech_tags": ["safety", "RLHF", "tool-use", "long-context"],
+      "priority": "P1"
+    },
+    {
+      "id": "gpt_5",
+      "name": "GPT-5.6",
+      "organization": "OpenAI",
+      "github_org": "openai",
+      "github_repos": ["openai-cookbook"],
+      "huggingface_ids": [],
+      "arxiv_queries": [
+        "GPT OpenAI system card"
+      ],
+      "tech_tags": ["multimodal", "reasoning", "agent"],
+      "priority": "P1"
+    },
+    {
+      "id": "gemini_3",
+      "name": "Gemini 3",
+      "organization": "Google DeepMind",
+      "github_org": "google-deepmind",
+      "github_repos": ["gemini"],
+      "huggingface_ids": [],
+      "arxiv_queries": [
+        "Gemini Google DeepMind technical report"
+      ],
+      "tech_tags": ["multimodal", "long-context", "reasoning"],
+      "priority": "P1"
+    },
+    {
+      "id": "grok_4",
+      "name": "Grok 4",
+      "organization": "xAI",
+      "github_org": "xai-org",
+      "github_repos": [],
+      "huggingface_ids": [],
+      "arxiv_queries": [
+        "Grok xAI technical report"
+      ],
+      "tech_tags": ["reasoning", "real-time"],
+      "priority": "P2"
+    },
+    {
+      "id": "minimax_02",
+      "name": "MiniMax-02",
+      "organization": "MiniMax",
+      "github_org": "MiniMax-AI",
+      "github_repos": [],
+      "huggingface_ids": ["MiniMaxAI/MiniMax-M1"],
+      "arxiv_queries": [
+        "MiniMax language model technical report"
+      ],
+      "tech_tags": ["long-context", "speech", "multimodal"],
+      "priority": "P2"
+    }
+  ]
+}
